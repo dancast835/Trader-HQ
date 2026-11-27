@@ -1,10 +1,31 @@
-import { useState} from "react";
+import { useState, useEffect} from "react";
 import AccountBox from "../components/accountBox.jsx";
 import StrategiesBox from "../components/strategiesBox.jsx";
+import PositionsBox from "../components/positionsBox.jsx";
 import "./App.css";
 
 function App() {
     const [openBox, setOpenBox] = useState(null);
+    const [positions, setPositions] = useState([]);
+
+    useEffect(() => {
+        async function getPositions() {
+            try {
+                const response = await fetch("http://127.0.0.1:8000/positions");
+
+                if (!response.ok) {
+                    throw new Error("Could not get positions");
+                }
+
+                const data = await response.json();
+
+                setPositions(data);
+            } catch (error) {
+                console.log(error)
+            }
+        }
+        getPositions();
+    }, []);
 
     function closeBox() {
         setOpenBox(null);
@@ -19,9 +40,10 @@ function App() {
             <section className="dashboard-grid">
                 <AccountBox onOpen={() => setOpenBox("account")} />
                 <StrategiesBox onOpen={() => setOpenBox("strategy")} />
+                <PositionsBox positions={positions} onOpen={() => setOpenBox("positions")} />
             </section>
 
-            {/* what is the function of && ???? */}
+
             {openBox && (
                 <div className="modal-overlay" onClick={closeBox}>
                     <section

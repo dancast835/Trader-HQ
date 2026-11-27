@@ -17,7 +17,7 @@ function AccountBox({ onOpen }) {
 
                 <div>
                     <p>Daily P/L</p>
-                    <strong className="profit">+$348.21</strong>
+                    <strong className="profit">$</strong>
                 </div>
 
                 <div>

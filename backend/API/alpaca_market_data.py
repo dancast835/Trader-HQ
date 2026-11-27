@@ -7,7 +7,7 @@ load_dotenv()
 
 api_key = os.getenv("API_KEY")
 secret_key = os.getenv("SECRET_KEY")
-BASE_URL = "https://paper-api.alpaca.markets/v2"
+BASE_URL = "https://data.alpaca.markets/v2"
 
 watchlist_id = os.getenv("WATCHLIST_ID")
 account_id = os.getenv("ACCOUNT_ID")
@@ -23,10 +23,11 @@ def current_price(symbol):
     response = requests.get(
         url=f"{BASE_URL}/stocks/quotes/latest",
         headers=headers,
-        json={
-            "symbol": {symbol}
+        params={
+            "symbols": symbol,
+            "feed": "iex",
         })
 
     response.raise_for_status()
 
-    return response
+    return response.json()

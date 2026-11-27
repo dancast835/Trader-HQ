@@ -4,7 +4,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from service.strategy_vault import *
 from service.scheduler import *
 
 @asynccontextmanager
@@ -62,10 +61,26 @@ def trading_view_access():
 
     #provide access to tradingview charts for selected stock
 
-def all_open_positions():
-    pass
+@app.get("/positions")
+def open_positions():
+    response = all_open_position()
 
-    #display recent positions
+    positions = []
+
+    for item in response:
+        position = {
+            "symbol": item["symbol"],
+            "current_price": item["current_price"],
+            "quantity": item["qty"],
+            "average_entry_price": item["avg_entry_price"],
+            "unrealized_profit_loss": item["unrealized_pl"],
+        }
+
+        positions.append(position)
+
+    return positions
+
+
 
 def manage_watchlist():
     pass

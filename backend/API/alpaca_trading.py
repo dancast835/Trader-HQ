@@ -28,8 +28,12 @@ def create_order(order):
         headers=headers,
         json=order)
 
+    print("ORDER SENT:", order)
+    print("STATUS:", new_order.status_code)
+    print("ALPACA RESPONSE:", new_order.text)
+
     new_order.raise_for_status()
-    return new_order
+    return new_order.json()
 
 def delete_order():
     pass
@@ -42,7 +46,8 @@ def all_open_position():
     )
 
     positions.raise_for_status()
-    return positions
+    return positions.json()
+
 
 def close_position():
     close_order = requests.delete(
