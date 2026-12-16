@@ -1,9 +1,6 @@
-from shlex import quote
-
-from trading_rules import *
+from service.trading_rules import *
 from backend.API.alpaca_trading import *
 from backend.API.alpaca_market_data import *
-from backend.backend import *
 from service.order_builder import *
 import random
 
@@ -14,6 +11,7 @@ def up_and_down():
     symbols = []
     sl_percentage = 1
     tp_percentage = 5
+    active = True
 
 
     # get all open positions from api
@@ -45,22 +43,25 @@ def up_and_down():
         profit_price = calculate_take_profit("Long", tp_percentage, ask_price)
 
         #order builder
-        order = builder(time="gtc", order_type="market", side="buy", symbol=long, qty=qty, stop_price=stop_price, profit_price=profit_price)
+        order = builder(time="day", order_type="market", side="buy", symbol=long, qty=qty, stop_price=stop_price, profit_price=profit_price)
 
-        place_order(order)
+        create_order(order)
 
-    for short in selected_symbols:
-        #calculate trade size from trading rules for each symbol
-        ask_price = current_price(short)["quotes"][short]["ap"]
-        qty = position_size(funds, qty_positions, ask_price)
 
-        #calculate stop loss / take profit and trailing stop from lastest price for 3 long positions and 3 short positions
-        stop_price = calculate_stop_loss("Short", sl_percentage, ask_price)
-        profit_price = calculate_take_profit("Short", tp_percentage, ask_price)
+    #TODO:Set up the other account for shorting
 
-        #order builder
-        order = builder(time="gtc", order_type="market", side="buy", symbol=short, qty=qty, stop_price=stop_price, profit_price=profit_price)
-
-        place_order(order)
+    # for short in selected_symbols:
+    #     #calculate trade size from trading rules for each symbol
+    #     ask_price = current_price(short)["quotes"][short]["ap"]
+    #     qty = position_size(funds, qty_positions, ask_price)
+    #
+    #     #calculate stop loss / take profit and trailing stop from lastest price for 3 long positions and 3 short positions
+    #     stop_price = calculate_stop_loss("Short", sl_percentage, ask_price)
+    #     profit_price = calculate_take_profit("Short", tp_percentage, ask_price)
+    #
+    #     #order builder
+    #     order = builder(time="day", order_type="market", side="sell", symbol=short, qty=qty, stop_price=stop_price, profit_price=profit_price)
+    #
+    #     create_order(order)
 
     return

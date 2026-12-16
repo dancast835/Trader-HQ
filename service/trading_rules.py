@@ -15,10 +15,10 @@ def calculate_stop_loss(order_type, percentage, current_price):
     price_difference = current_price * percentage
 
     if order_type == "Long":
-        stop_loss = int(current_price + price_difference)
+        stop_loss = round(current_price - price_difference, 2)
 
     elif order_type == "Short":
-        stop_loss = int(current_price - price_difference)
+        stop_loss = round(current_price + price_difference, 2)
 
     else:
         return False
@@ -32,10 +32,10 @@ def calculate_take_profit(order_type, percentage, current_price):
     price_difference = current_price * percentage
 
     if order_type == "Long":
-        profit_price = int(current_price + price_difference)
+        profit_price = round(current_price + price_difference, 2)
 
     elif order_type == "Short":
-        profit_price = int(current_price - price_difference)
+        profit_price = round(current_price - price_difference, 2)
 
     else:
         return False
