@@ -5,8 +5,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-api_key = os.getenv("API_KEY")
-secret_key = os.getenv("SECRET_KEY")
+api_key = os.environ["API_KEY"]
+secret_key = os.environ["SECRET_KEY"]
 BASE_URL = "https://data.alpaca.markets/v2"
 
 watchlist_id = os.getenv("WATCHLIST_ID")
