@@ -1,16 +1,12 @@
-from backend.API.alpaca_trading import *
+import math
 
-def position_size(funds_available, num_of_positions, current_price):
-    #money per position = divide number of positions from capital
-    funds_per_position = funds_available / num_of_positions
-    #position size = divide  current price per asset from money per position
-    trade_size =  round(funds_per_position / current_price, 1)
+
+def position_size(amount_per_trade, current_price):
+    trade_size =  math.floor(amount_per_trade / current_price)
 
     return trade_size
 
 def calculate_stop_loss(order_type, percentage, current_price):
-    #get current price / price bought
-    #get info from database for stop percentage
     percentage = percentage / 100
     price_difference = current_price * percentage
 
@@ -26,8 +22,6 @@ def calculate_stop_loss(order_type, percentage, current_price):
     return stop_loss
 
 def calculate_take_profit(order_type, percentage, current_price):
-    # get current price / price bought
-    #get info from database for percentage
     percentage = percentage / 100
     price_difference = current_price * percentage
 

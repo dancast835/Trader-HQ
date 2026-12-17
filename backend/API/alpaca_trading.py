@@ -1,31 +1,46 @@
 import os
 import requests
 from dotenv import load_dotenv
-from alpaca.trading.client import TradingClient
-
 
 #---------------------------------- Global Variables -------------------------------------
 load_dotenv()
 
-api_key = os.getenv("API_KEY")
-secret_key = os.getenv("SECRET_KEY")
+#Long trades account
+api_key = os.environ["API_KEY"]
+secret_key = os.environ["SECRET_KEY"]
 BASE_URL = "https://paper-api.alpaca.markets/v2"
 
-watchlist_id = os.getenv("WATCHLIST_ID")
-account_id = os.getenv("ACCOUNT_ID")
+#short trades account
+s_api_key = os.environ["S_API_KEY"]
+s_secret_key = os.environ["S_SECRET_KEY"]
 
 headers = {
-    "APCA-API-KEY-ID": api_key,
-    "APCA-API-SECRET-KEY": secret_key,
+    "APCA-API-KEY-ID": s_api_key,
+    "APCA-API-SECRET-KEY": s_secret_key,
     "accept": "application/json",
-    "content-type": "application-json"
+    "content-type": "application/json"
 }
-#TODO: fix header issue
+
+def account_details():
+    response = requests.get(
+        url=f"{BASE_URL}/watchlists",
+        headers=headers
+    )
+    response.raise_for_status()
+    return response.json()
+
+# account = account_details()
+# print(account)
 #------------------------------------- Orders -------------------------------------------
-def create_order(order):
+def create_long_order(order):
     new_order = requests.post(
         f"{BASE_URL}/orders",
-        headers=headers,
+        headers={
+            "APCA-API-KEY-ID": api_key,
+            "APCA-API-SECRET-KEY": secret_key,
+            "accept": "application/json",
+            "content-type": "application/json"
+        },
         json=order)
 
     print("ORDER SENT:", order)
@@ -35,14 +50,49 @@ def create_order(order):
     new_order.raise_for_status()
     return new_order.json()
 
-def delete_order():
-    pass
+
+def create_short_order(order):
+    new_order = requests.post(
+        f"{BASE_URL}/orders",
+        headers={
+            "APCA-API-KEY-ID": s_api_key,
+            "APCA-API-SECRET-KEY": s_secret_key,
+            "accept": "application/json",
+            "content-type": "application/json"
+        },
+        json=order)
+
+    print("ORDER SENT:", order)
+    print("STATUS:", new_order.status_code)
+    print("ALPACA RESPONSE:", new_order.text)
+
+    new_order.raise_for_status()
+    return new_order.json()
 
 #------------------------------------ Positions ----------------------------------------
-def all_open_position():
+def open_long_positions():
     positions = requests.get(
         f"{BASE_URL}/positions",
-        headers=headers
+        headers={
+            "APCA-API-KEY-ID": api_key,
+            "APCA-API-SECRET-KEY": secret_key,
+            "accept": "application/json",
+            "content-type": "application/json"
+        }
+    )
+
+    positions.raise_for_status()
+    return positions.json()
+
+def open_short_positions():
+    positions = requests.get(
+        f"{BASE_URL}/positions",
+        headers={
+            "APCA-API-KEY-ID": s_api_key,
+            "APCA-API-SECRET-KEY": s_secret_key,
+            "accept": "application/json",
+            "content-type": "application/json"
+        }
     )
 
     positions.raise_for_status()
@@ -62,18 +112,18 @@ def close_position():
     return close_order
 
 #------------------------------------ Watchlist ----------------------------------------
-#TODO: update to take inputs
 def create_watchlist():
     new_watchlist = requests.post(
         f"{BASE_URL}/watchlists",
         headers=headers,
         json={
-            "name": "La poderosa",
-            "symbols": ["AAPL", "MSFT", "NVDA", "AMZN", "META"]
+            "name": "Down",
+            "symbols": ["SNAP", "F", "SOFI", "AAL", "LYFT", "NCLH", "PINS", "T", "PFE", "CCL", "BAC", "VZ", "UBER", "DAL", "GM", "KO", "CSCO", "XOM", "PLTR"]
         },)
 
     new_watchlist.raise_for_status()
     return new_watchlist.json()
+
 
 def add_symbol():
     new_symbol = requests.post(
@@ -97,8 +147,9 @@ def delete_symbol():
 
 def get_whole_watchlist():
     response = requests.get(
-        f"{BASE_URL}/watchlists/{watchlist_id}",
+        f"{BASE_URL}/watchlists:by_name",
         headers=headers,
+        params={"name": "Down"}
         )
 
     response.raise_for_status()
@@ -106,9 +157,11 @@ def get_whole_watchlist():
 
     return watchlist
 
-#TODO: complete
-def delete_watchlist():
-    pass
 
-def save_watchlist_details():
-    pass
+def delete_watchlist():
+    delete_list = requests.delete(
+        url=f"{BASE_URL}/watchlists/{watchlist_id}",
+        headers=headers
+    )
+    delete_list.raise_for_status()
+    return
