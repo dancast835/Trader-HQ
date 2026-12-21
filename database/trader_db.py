@@ -32,17 +32,17 @@ cursor.execute("""
         strategy_id INTEGER NOT NULL,
         symbol TEXT NOT NULL,
         side TEXT NOT NULL,
-        quantity INTEGER NOT NULL,
-        entry_price INTEGER NOT NULL,
-        exit_price INTEGER NOT NULL, 
+        filled_qty INTEGER NOT NULL,
+        entry_price REAL NOT NULL,
+        exit_price REAL NOT NULL, 
         opened_at DATE NOT NULL,
-        closed_at DATE NOT NULL,
+        closed_at DATE NOT NULL
     );
 """)
 
 conn.commit()
 
 def add_closed_trades(data):
-    cursor.executemany("INSERT INTO trade_history VALUES"
-                       "(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", data)
+    cursor.execute("INSERT INTO trade_history VALUES"
+                       "(?, ?, ?, ?, ?, ?, ?, ?, ?)", data)
     conn.commit()

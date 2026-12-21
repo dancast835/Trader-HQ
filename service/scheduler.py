@@ -6,6 +6,6 @@ from backend.backend import *
 if __name__ == "__main__":
     scheduler = BlockingScheduler(timezone="America/Denver")
     scheduler.add_job(up_and_down, "cron", day_of_week="mon-fri", hour=7, minute=30)
-    scheduler.add_job(update_database, "cron", day_of_week="mon-fri", hour=16, minute=30, args=["long"])
-    scheduler.add_job(update_database, "cron", day_of_week="mon-fri", hour=16, minute=30, args=["short"])
+    scheduler.add_job(update_database, "cron", day_of_week="mon-fri", hour=16, minute=30, args=["long", 1, 1])
+    scheduler.add_job(update_database, "cron", day_of_week="mon-fri", hour=16, minute=30, args=["short", 1, 1])
     scheduler.start()
