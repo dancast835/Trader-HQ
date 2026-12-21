@@ -33,8 +33,8 @@ def up_and_down():
         ask_price = current_price(long)["quotes"][long]["ap"]
         qty = position_size(amount_per_trade, ask_price)
 
-        stop_price = calculate_stop_loss("Long", sl_percentage, ask_price)
-        profit_price = calculate_take_profit("Long", tp_percentage, ask_price)
+        stop_price = calculate_stop_loss("long", sl_percentage, ask_price)
+        profit_price = calculate_take_profit("long", tp_percentage, ask_price)
 
         order = builder(time="gtc", order_type="market", side="buy", symbol=long, qty=qty, stop_price=stop_price, profit_price=profit_price)
 
@@ -44,8 +44,8 @@ def up_and_down():
         ask_price = current_price(short)["quotes"][short]["ap"]
         qty = position_size(amount_per_trade, ask_price)
 
-        stop_price = calculate_stop_loss("Short", sl_percentage, ask_price)
-        profit_price = calculate_take_profit("Short", tp_percentage, ask_price)
+        stop_price = calculate_stop_loss("short", sl_percentage, ask_price)
+        profit_price = calculate_take_profit("short", tp_percentage, ask_price)
 
         order = builder(time="gtc", order_type="market", side="sell", symbol=short, qty=qty, stop_price=stop_price, profit_price=profit_price)
 

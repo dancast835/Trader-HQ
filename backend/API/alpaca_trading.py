@@ -90,37 +90,6 @@ def closed_orders(direction):
 
     return response.json()
 
-data = {
-    "symbol": None,
-    "side": None,
-    "filled_qty": None,
-    "entry_price": None,
-    "exit_price": None,
-    "opened_at": None,
-    "closed_at": None
-}
-
-i = closed_orders("short")
-for j in i:
-    data["symbol"] = j["symbol"]
-    data["side"] = j["side"]
-    data["filled_qty"] = j["filled_qty"]
-    data["entry_price"] = j["filled_avg_price"]
-    data["opened_at"] = j["filled_at"]
-
-    limit_status = j["legs"][0]["status"]
-    stop_status =  j["legs"][1]["status"]
-
-    if limit_status == "filled":
-        data["exit_price"] = j["legs"][0]["filled_avg_price"]
-        data["closed_at"] = j["legs"][0]["filled_at"]
-
-    elif stop_status == "filled":
-        data["closed_at"] = j["legs"][1]["filled_at"]
-        data["exit_price"] = j["legs"][1]["filled_avg_price"]
-
-    print(data)
-
 
 #------------------------------------ Positions ----------------------------------------
 def open_positions(direction):
