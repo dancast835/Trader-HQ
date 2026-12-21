@@ -1,5 +1,5 @@
 from database.trader_db import *
-from API.alpaca_trading import *
+from backend.API.alpaca_trading import *
 
 
 def update_database(direction, user, strategy):
