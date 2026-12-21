@@ -37,7 +37,6 @@ cursor.execute("""
         exit_price INTEGER NOT NULL, 
         opened_at DATE NOT NULL,
         closed_at DATE NOT NULL,
-        broker_order_id INTEGER NOT NULL UNIQUE
     );
 """)
 
