@@ -83,13 +83,13 @@ def closed_orders(direction):
         headers=k,
         params={
             "status": "closed",
+            "nested": True,
             "after": {yesterday.isoformat()},
-            "until": {today.isoformat()},
+            "until": {today.isoformat()}
         }
     )
 
     return response.json()
-
 
 #------------------------------------ Positions ----------------------------------------
 def open_positions(direction):
